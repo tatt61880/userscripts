@@ -33,15 +33,19 @@
     const x = isVirtual() ? 4 : 3;
     const idx = $tr.children().index($td) - (isStandingFa($td) ? 1 : x);
     if (idx < 0) return null;
-    $('thead').children().each(function (index, element) {
-      const text1 = $(element).children().eq(0).text();
-      if (text1 !== '順位' && text1 !== 'Rank') return true;
-      $(element).children().each(function (index, element) {
-        const $href = $(element).children('a').attr('href');
-        if ($href === undefined) return true;
-        problems[problemsId++] = $href;
+    $('thead')
+      .children()
+      .each(function (index, element) {
+        const text1 = $(element).children().eq(0).text();
+        if (text1 !== '順位' && text1 !== 'Rank') return true;
+        $(element)
+          .children()
+          .each(function (index, element) {
+            const $href = $(element).children('a').attr('href');
+            if ($href === undefined) return true;
+            problems[problemsId++] = $href;
+          });
       });
-    });
     return problems[idx];
   }
 
@@ -78,8 +82,15 @@
     const contestId = getContestId(problemUrl);
     const problemId = getProblemId(problemUrl);
 
-    const url = 'https://atcoder.jp/contests/' + contestId + '/submissions?desc=true&f.Language=&f.Task=' + problemId + '&f.User=' + userId + '&orderBy=created';
-    window.open(url, '_blank') ;
+    const url =
+      'https://atcoder.jp/contests/' +
+      contestId +
+      '/submissions?desc=true&f.Language=&f.Task=' +
+      problemId +
+      '&f.User=' +
+      userId +
+      '&orderBy=created';
+    window.open(url, '_blank');
   });
 
   $(document).dblclick(function (event) {
@@ -89,7 +100,14 @@
     const contestId = getContestId(problemUrl);
     const problemId = getProblemId(problemUrl);
 
-    const url = 'https://atcoder.jp/contests/' + contestId + '/submissions?f.Language=&f.Status=AC&f.Task=' + problemId + '&f.User=' + userId + '&orderBy=created';
+    const url =
+      'https://atcoder.jp/contests/' +
+      contestId +
+      '/submissions?f.Language=&f.Status=AC&f.Task=' +
+      problemId +
+      '&f.User=' +
+      userId +
+      '&orderBy=created';
 
     $.ajax({ type: 'GET', url, dataType: 'html' }).then(
       function (data_) {
@@ -101,11 +119,12 @@
           return;
         }
         const href = 'https://atcoder.jp' + data;
-        window.open(href, '_blank') ;
+        window.open(href, '_blank');
       },
 
       function () {
         window.alert('[atcoder-standings-to-submissions.user.js]\n' + url + ' の読み込みに失敗しました。');
-      });
+      },
+    );
   });
 })(window.jQuery);

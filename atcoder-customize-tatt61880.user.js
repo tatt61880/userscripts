@@ -24,17 +24,36 @@
   const kFoldingSourcecode = true; // ソースコードのテンプレート部分の折りたたみ。
   const kResultsSummaryAdditionalInfo = true;
 
-  try { foldingFooter(); } catch (ex) { }
-  try { removeBr(); } catch (ex) { }
-  try { standingsDefault100(); } catch (ex) { }
-  try { inOutColorize(); } catch (ex) { }
-  try { showStandingsStatisticsInThead(); } catch (ex) { }
-  try { drawACTimeBarGraph(); } catch (ex) { }
-  try { languageCheck(); } catch (ex) { }
-  try { foldingSourcecode(); } catch (ex) { }
-  try { resultsSummaryAdditionalInfo(); } catch (ex) { }
+  try {
+    foldingFooter();
+  } catch (ex) {}
+  try {
+    removeBr();
+  } catch (ex) {}
+  try {
+    standingsDefault100();
+  } catch (ex) {}
+  try {
+    inOutColorize();
+  } catch (ex) {}
+  try {
+    showStandingsStatisticsInThead();
+  } catch (ex) {}
+  try {
+    drawACTimeBarGraph();
+  } catch (ex) {}
+  try {
+    languageCheck();
+  } catch (ex) {}
+  try {
+    foldingSourcecode();
+  } catch (ex) {}
+  try {
+    resultsSummaryAdditionalInfo();
+  } catch (ex) {}
 
-  function foldingFooter() { // {{{
+  function foldingFooter() {
+    // {{{
     if (!kFoldingFooter) return;
     const footerId = 'footer-tatt61880';
     const footer = $('.container > footer.footer').parent();
@@ -49,7 +68,7 @@
         footerId +
         '">' +
         footer.prop('outerHTML') +
-        '</div>'
+        '</div>',
     );
     $('#' + footerId).hide();
     footer.remove();
@@ -71,23 +90,25 @@
   }
   // }}}
 
-  function removeBr() { // {{{
+  function removeBr() {
+    // {{{
     if (!kRemoveBr) return;
     const br = $('#sourceCode').children('p').children('br');
     br.each(function (index, element) {
       const prevText = $(element).prev().text();
       const nextText = $(element).next().text();
-      if (prevText === '※ 512 KiB まで' &&
-        nextText === '※ ソースコードは「Main.拡張子」で保存されます'
-      ) {
-        $(element).next().text('/ ' + nextText);
+      if (prevText === '※ 512 KiB まで' && nextText === '※ ソースコードは「Main.拡張子」で保存されます') {
+        $(element)
+          .next()
+          .text('/ ' + nextText);
         $(element).hide();
       }
     });
   }
   // }}}
 
-  function standingsDefault100() { // {{{
+  function standingsDefault100() {
+    // {{{
     if (!kStandingsDefault100) return;
     if (!location.href.match(/\/contests\/.*\/standings\b/)) return;
 
@@ -99,21 +120,31 @@
   }
   // }}}
 
-  function inOutColorize() { // {{{
+  function inOutColorize() {
+    // {{{
     if (!kInOutColorize) return;
     if (!location.href.match(/\/contests\/.*\/tasks.*$/)) return;
 
     $('h3').each(function (index, element) {
-      if ($(element).text().match(/^入力.*$/)) {
+      if (
+        $(element)
+          .text()
+          .match(/^入力.*$/)
+      ) {
         $(element).css('color', '#000080');
-      } else if ($(element).text().match(/^出力.*$/)) {
+      } else if (
+        $(element)
+          .text()
+          .match(/^出力.*$/)
+      ) {
         $(element).css('color', '#008000');
       }
     });
   }
   // }}}
 
-  function showStandingsStatisticsInThead() { // {{{
+  function showStandingsStatisticsInThead() {
+    // {{{
     if (!kShowStandingsStatisticsInThead) return;
     if (!location.href.match(/\/contests\/.*\/standings\b/)) return;
 
@@ -135,7 +166,8 @@
   }
   // }}}
 
-  function drawACTimeBarGraph() { // {{{
+  function drawACTimeBarGraph() {
+    // {{{
     if (!kDrawACTimeBarGraph) return;
     if (!location.href.match(/\/contests\/.*\/standings\b/)) return;
 
@@ -148,13 +180,9 @@
         const elem = element.children[1];
         if (elem === undefined) return;
         const timeStr = elem.textContent;
-        const timeSec =
-              Number(timeStr.substr(0, timeStr.length - 3)) * 60 +
-              Number(timeStr.substr(-2));
-        const parcent = Math.round(100 * timeSec / contestTimeSec);
-        const style =
-              'background: linear-gradient(to right, rgb(250, 250, 150) ' +
-              parcent + '%, transparent ' + parcent + '%);';
+        const timeSec = Number(timeStr.substr(0, timeStr.length - 3)) * 60 + Number(timeStr.substr(-2));
+        const parcent = Math.round((100 * timeSec) / contestTimeSec);
+        const style = 'background: linear-gradient(to right, rgb(250, 250, 150) ' + parcent + '%, transparent ' + parcent + '%);';
         elem.setAttribute('style', style);
       });
     }
@@ -169,7 +197,8 @@
   }
   // }}}
 
-  function languageCheck() { // {{{
+  function languageCheck() {
+    // {{{
     if (!kLanguageCheck) return;
     if (!location.href.match(/\/contests\//)) return;
 
@@ -179,7 +208,7 @@
       const elemTarget = getElement();
       const config = {
         childList: true,
-        subtree: true
+        subtree: true,
       };
       const observer = new window.MutationObserver(checkLanguage);
       observer.observe(elemTarget.get(0), config);
@@ -209,7 +238,8 @@
   }
   // }}}
 
-  function foldingSourcecode() { // {{{
+  function foldingSourcecode() {
+    // {{{
     if (!kFoldingSourcecode) return;
     if (!location.href.match(/\/submissions\/\d+$/)) return;
 
@@ -217,8 +247,14 @@
 
     // 各ユーザーのテンプレートを定義して使用します。
     users.tatt61880 = [new RegExp('^//{{{'), new RegExp('^//}}}')];
-    users.kmjp = [new RegExp(String.raw`^#include <bits/stdc\+\+\.h>`), new RegExp('^//-------------------------------------------------------$')];
-    users.satanic0258 = [new RegExp(String.raw`^// need$`), new RegExp(String.raw`^// ------------>8------------------------------------->8------------$`)];
+    users.kmjp = [
+      new RegExp(String.raw`^#include <bits/stdc\+\+\.h>`),
+      new RegExp('^//-------------------------------------------------------$'),
+    ];
+    users.satanic0258 = [
+      new RegExp(String.raw`^// need$`),
+      new RegExp(String.raw`^// ------------>8------------------------------------->8------------$`),
+    ];
 
     const username = $('table').eq(0).children('tbody').children().eq(2).children().eq(1).text().replace(/\s/g, '');
     if (users[username] === undefined) return;
@@ -249,10 +285,7 @@
       li.each(function (index, element) {
         lines++;
         const text = $(element).text();
-        if (
-          text.match(kRegexTemplateBegin) &&
-          !text.match(kRegexTemplateEnd)
-        ) {
+        if (text.match(kRegexTemplateBegin) && !text.match(kRegexTemplateEnd)) {
           level++;
           templateLines = 1;
         }
@@ -260,8 +293,7 @@
         if (templateLines) {
           if (templateLines === 1) {
             const span =
-                  '<span> <a class="btn-text atcoder-folding-sourcecode-btn"' +
-                  ' data-from="' + lines + '">' + onText(text) + '</a></span>';
+              '<span> <a class="btn-text atcoder-folding-sourcecode-btn"' + ' data-from="' + lines + '">' + onText(text) + '</a></span>';
             $(element).children().eq(-1).after(span);
             $(element).data('start', 1);
           }
@@ -300,16 +332,14 @@
         const li = $('#submission-code > ol > li');
         const add = state ? -1 : 1;
         let level = 1;
-        li.eq($this.data('from') - 1).
-          nextAll('li').each(function (index, element) {
+        li.eq($this.data('from') - 1)
+          .nextAll('li')
+          .each(function (index, element) {
             const currentLevel = $(element).data('level');
             if (level === undefined) return false;
 
             const text = $(element).text();
-            if (
-              text.match(kRegexTemplateBegin) &&
-            !text.match(kRegexTemplateEnd)
-            ) {
+            if (text.match(kRegexTemplateBegin) && !text.match(kRegexTemplateEnd)) {
               level++;
             }
 
@@ -327,7 +357,8 @@
   }
   // }}}
 
-  function resultsSummaryAdditionalInfo() { // {{{
+  function resultsSummaryAdditionalInfo() {
+    // {{{
     if (!kResultsSummaryAdditionalInfo) return;
     if (!location.href.match(/\/submissions\/\d+$/)) return;
     const date = $('table').eq(0).children('tbody').children().eq(0).children().eq(1).text();
@@ -346,14 +377,17 @@
   // 入出力の表示変更
   const kInOutPos = false;
   if (kInOutPos) inOutPos();
-  function inOutPos() { // {{{
+  function inOutPos() {
+    // {{{
     if (!location.href.match(/\/contests\/.*\/tasks.*$/)) return;
 
     $('h3').each(function (index, element) {
-      if ($(element).text().match(/^入力例.*$/)) {
-        $(element).parents('.part').css(
-          { 'float': 'left', 'margin-right': '30px' }
-        );
+      if (
+        $(element)
+          .text()
+          .match(/^入力例.*$/)
+      ) {
+        $(element).parents('.part').css({ float: 'left', 'margin-right': '30px' });
       }
     });
   }

@@ -17,5 +17,7 @@
 
   let href = location.href;
   href = href.replace('/tasks/', '/submissions/me?f.Task=');
-  $('#task-statement').prev().append(' / <a href="' + href + '">自分の提出一覧</a>');
+  $('#task-statement')
+    .prev()
+    .append(' / <a href="' + href + '">自分の提出一覧</a>');
 })(window.jQuery);

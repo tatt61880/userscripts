@@ -14,12 +14,16 @@
   },
   "homepage": "https://github.com/tatt61880/userscripts#readme",
   "scripts": {
-    "eslint": "eslint *.user.js --fix"
+    "lint": "npm run eslint && npm run prettier",
+    "eslint": "eslint *.user.js --fix",
+    "prettier": "prettier --write \"*.user.js\""
   },
   "devDependencies": {
     "@babel/core": "^7.18.10",
     "@babel/eslint-parser": "^7.18.9",
     "eslint": "^8.21.0",
+    "eslint-config-prettier": "^10.2.0",
+    "prettier": "3.10.2",
     "stylelint": "^15.10.1",
     "stylelint-config-standard": "^34.0.0"
   }

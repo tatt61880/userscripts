@@ -21,10 +21,7 @@
   const typeIds = [];
   {
     // 順番を固定します。
-    const types = [typeAll,
-      'int', 'float', 'char', 'bool',
-      'bit8', 'bit16', 'bit32', 'bit64',
-      'list', 'stack', 'queue', 'dict', 'enum'];
+    const types = [typeAll, 'int', 'float', 'char', 'bool', 'bit8', 'bit16', 'bit32', 'bit64', 'list', 'stack', 'queue', 'dict', 'enum'];
     for (const type of types) {
       typeSet.add(type);
       typeIds[type] = typeIdNext++;
@@ -62,7 +59,7 @@
   }
 
   {
-    const $div = $('<div>', { 'class': 'block' });
+    const $div = $('<div>', { class: 'block' });
     let checked = ' checked';
     for (const type of typeSet) {
       const $radioButton = $(`<label><input type="radio" name="type" value="${type}"${checked}>${type} </label>`);

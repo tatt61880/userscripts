@@ -36,7 +36,7 @@ https://atcoder.jp/contests/ddcc2016-qual/submissions/968862
     results.forEach(function (result) {
       if (summary !== '') summary += ' &nbsp; ';
       const label = result === 'AC' ? 'label-success' : 'label-warning';
-      summary += '<span class=\'label ' + label + '\'>' + result + '</span>';
+      summary += "<span class='label " + label + "'>" + result + '</span>';
       summary += ' ' + resultNums[result];
     });
     return summary;
@@ -45,14 +45,17 @@ https://atcoder.jp/contests/ddcc2016-qual/submissions/968862
   if (location.href.match(/\/submissions\/\d+$/)) {
     const resultNums = {};
 
-    $('table:last').children('tbody').children().each(function (index, elem) {
-      const result = $(elem).children().eq(1).text();
-      if (resultNums[result] === undefined) {
-        resultNums[result] = 1;
-      } else {
-        resultNums[result]++;
-      }
-    });
+    $('table:last')
+      .children('tbody')
+      .children()
+      .each(function (index, elem) {
+        const result = $(elem).children().eq(1).text();
+        if (resultNums[result] === undefined) {
+          resultNums[result] = 1;
+        } else {
+          resultNums[result]++;
+        }
+      });
 
     const $elem = $('.col-sm-12').eq(1); // TODO: Webサイトの構成の変更に強そうなセレクタの模索。
     const ps = $elem.children('p');
@@ -71,8 +74,11 @@ https://atcoder.jp/contests/ddcc2016-qual/submissions/968862
     const key = KEY_PREFIX + location.href.match(/\/submissions\/(\d+)$/)[1];
     localStorage[key] = JSON.stringify(resultNums);
   } else {
-    $('table').eq(0).children('tbody').children('tr').each(
-      function (index, elem) {
+    $('table')
+      .eq(0)
+      .children('tbody')
+      .children('tr')
+      .each(function (index, elem) {
         const href = $(elem).children().eq(-1).children().eq(0).attr('href');
         if (href !== undefined) {
           const key = KEY_PREFIX + href.match(/(\d+)$/)[1];
