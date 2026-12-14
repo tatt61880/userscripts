@@ -13,11 +13,15 @@
 (function ($) {
   'use strict';
 
-  if (!location.href.match(/^https:\/\/atcoder\.jp\/contests\/.*\/tasks\/.*$/)) return;
+  const match = location.pathname.match(/^\/contests\/([^/]+)\/tasks\/([^/]+)\/?$/);
+  if (!match) return;
 
-  let href = location.href;
-  href = href.replace('/tasks/', '/submissions/me?f.Task=');
+  const url = new URL(`/contests/${match[1]}/submissions/me`, location.origin);
+  url.searchParams.set('f.Task', match[2]);
+  const lang = new URLSearchParams(location.search).get('lang');
+  if (lang) url.searchParams.set('lang', lang);
+
   $('#task-statement')
     .prev()
-    .append(' / <a href="' + href + '">自分の提出一覧</a>');
+    .append(' / ', $('<a>', { href: url.href, text: '自分の提出一覧' }));
 })(window.jQuery);
