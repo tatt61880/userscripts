@@ -1,13 +1,13 @@
 // ==UserScript==
 // @name        atcoder-customize-tatt61880
 // @namespace   https://github.com/tatt61880
-// @version     1.6.1
+// @version     1.6.2
 // @description AtCoderのサイトをtatt61880の好みに合わせて細かく調整します。
 // @author      tatt61880
 // @match       https://atcoder.jp/*
 // @grant       none
-// @updateURL   https://github.com/tatt61880/userscripts/raw/master/atcoder-customize-tatt61880.user.js
-// @downloadURL https://github.com/tatt61880/userscripts/raw/master/atcoder-customize-tatt61880.user.js
+// @updateURL   https://github.com/tatt61880/userscripts/raw/main/atcoder-customize-tatt61880.user.js
+// @downloadURL https://github.com/tatt61880/userscripts/raw/main/atcoder-customize-tatt61880.user.js
 // ==/UserScript==
 
 (function ($) {

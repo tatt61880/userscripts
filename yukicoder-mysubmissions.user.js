@@ -1,13 +1,13 @@
 // ==UserScript==
 // @name        yukicoder-mysubmissions
 // @namespace   https://github.com/tatt61880
-// @version     1.0.1
+// @version     1.0.2
 // @description yukicoderの「提出一覧」の横に「自分の提出一覧」を追加します。
 // @author      tatt61880
 // @match       https://yukicoder.me/problems/*
 // @grant       none
-// @updateURL   https://github.com/tatt61880/userscripts/raw/master/yukicoder-mysubmissions.user.js
-// @downloadURL https://github.com/tatt61880/userscripts/raw/master/yukicoder-mysubmissions.user.js
+// @updateURL   https://github.com/tatt61880/userscripts/raw/main/yukicoder-mysubmissions.user.js
+// @downloadURL https://github.com/tatt61880/userscripts/raw/main/yukicoder-mysubmissions.user.js
 // ==/UserScript==
 
 (function ($) {

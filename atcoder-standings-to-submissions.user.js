@@ -1,13 +1,13 @@
 // ==UserScript==
 // @name        atcoder-standings-to-submissions
 // @namespace   https://github.com/tatt61880
-// @version     1.4.5
+// @version     1.4.6
 // @description AtCoderの終了後のコンテストの順位表のAC時刻の箇所をダブルクリックすることで、提出コードのページを表示するようにします。
 // @author      tatt61880
 // @match       https://atcoder.jp/contests/*/standings*
 // @grant       none
-// @updateURL   https://github.com/tatt61880/userscripts/raw/master/atcoder-standings-to-submissions.user.js
-// @downloadURL https://github.com/tatt61880/userscripts/raw/master/atcoder-standings-to-submissions.user.js
+// @updateURL   https://github.com/tatt61880/userscripts/raw/main/atcoder-standings-to-submissions.user.js
+// @downloadURL https://github.com/tatt61880/userscripts/raw/main/atcoder-standings-to-submissions.user.js
 // ==/UserScript==
 
 (function ($) {

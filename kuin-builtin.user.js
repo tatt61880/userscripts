@@ -1,14 +1,14 @@
 // ==UserScript==
 // @name        kuin-builtin
 // @namespace   https://github.com/tatt61880
-// @version     1.0.2
+// @version     1.0.3
 // @description Kuin APIのページの情報を、対象の型毎に切り替えることができるようにします。
 // @author      tatt61880
 // @match       https://kuina.ch/kuin/api_exe/builtin*
 // @grant       none
-// @updateURL   https://github.com/tatt61880/userscripts/raw/master/kuin-builtin.user.js
-// @downloadURL https://github.com/tatt61880/userscripts/raw/master/kuin-builtin.user.js
-// @require     http://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js
+// @updateURL   https://github.com/tatt61880/userscripts/raw/main/kuin-builtin.user.js
+// @downloadURL https://github.com/tatt61880/userscripts/raw/main/kuin-builtin.user.js
+// @require     https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js
 // ==/UserScript==
 
 (function ($) {
