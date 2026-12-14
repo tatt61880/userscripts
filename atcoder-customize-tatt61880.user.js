@@ -148,16 +148,14 @@
     if (!kShowStandingsStatisticsInThead) return;
     if (!location.href.match(/\/contests\/.*\/standings\b/)) return;
 
-    const count = 0;
+    let count = 0;
     showStandingsStatisticsInTheadSub();
     function showStandingsStatisticsInTheadSub() {
-      const id = setTimeout(showStandingsStatisticsInTheadSub, 200);
-      if (count > 300) clearTimeout(id);
-
       const elem1 = $('.standings-statistics');
-      if (elem1.prop('outerHTML') === undefined) return;
-
-      clearTimeout(id);
+      if (!elem1.length) {
+        if (count++ < 300) setTimeout(showStandingsStatisticsInTheadSub, 200);
+        return;
+      }
 
       $('table > thead').prepend(elem1.prop('outerHTML'));
       const elem2 = $('.standings-fa');
@@ -206,6 +204,7 @@
       const myLang = 'C++ (GCC 9.2.1)';
 
       const elemTarget = getElement();
+      if (!elemTarget?.length) return;
       const config = {
         childList: true,
         subtree: true,
@@ -261,14 +260,13 @@
     const kRegexTemplateBegin = users[username][0];
     const kRegexTemplateEnd = users[username][1];
 
-    const count = 0;
+    let count = 0;
     foldingSourcecodeSub();
     function foldingSourcecodeSub() {
-      const id = setTimeout(foldingSourcecodeSub, 200);
-      if (count > 300) clearTimeout(id);
-      if ($('.prettyprinted').length === 0) return;
-
-      clearTimeout(id);
+      if (!$('.prettyprinted').length) {
+        if (count++ < 300) setTimeout(foldingSourcecodeSub, 200);
+        return;
+      }
 
       let templateLines = 0;
       let lines = 0;
