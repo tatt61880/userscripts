@@ -46,15 +46,15 @@
             problems[problemsId++] = $href;
           });
       });
-    return problems[idx];
+    return problems[idx] ?? null;
   }
 
   function getUserId(event) {
     const $td = $(event.target).parent();
     const $tr = $td.parent();
     if (isStandingResult($td)) {
-      const userId = $tr.children().eq(1).children('a').attr('href').replace(/.*\//, '');
-      return userId;
+      const href = $tr.children().eq(1).children('a').attr('href');
+      return href ? new URL(href, location.href).pathname.split('/').pop() : null;
     } else if (isStandingFa($td)) {
       const userId = $td.children().eq(0).children().eq(0).text().trim();
       return userId;
@@ -62,12 +62,23 @@
     return null;
   }
 
-  function getContestId(problemUrl) {
-    return problemUrl.replace(/\/contests\/(.*)\/tasks\/.*/, '$1');
+  function getTask(problemUrl) {
+    return new URL(problemUrl, location.href).pathname.match(/^\/contests\/([^/]+)\/tasks\/([^/]+)\/?$/);
   }
 
-  function getProblemId(problemUrl) {
-    return problemUrl.replace(/.*\//, '');
+  function findSubmissionUrl(html, contestId) {
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    for (const link of doc.querySelectorAll('a[href]')) {
+      if (!/^(詳細|Detail)$/.test(link.textContent.trim())) continue;
+      try {
+        const url = new URL(link.getAttribute('href'), location.origin);
+        const match = url.pathname.match(/^\/contests\/([^/]+)\/submissions\/\d+\/?$/);
+        if (url.origin === location.origin && match && match[1] === contestId) return url.href;
+      } catch {
+        // URLとして解釈できないリンクは読み飛ばす。
+      }
+    }
+    return null;
   }
 
   $(document).click(function (event) {
@@ -79,8 +90,10 @@
     const problemUrl = getProblemUrl(event);
     if (problemUrl === null) return;
     const userId = getUserId(event);
-    const contestId = getContestId(problemUrl);
-    const problemId = getProblemId(problemUrl);
+    if (!userId) return;
+    const task = getTask(problemUrl);
+    if (!task) return;
+    const [, contestId, problemId] = task;
 
     const url =
       'https://atcoder.jp/contests/' +
@@ -97,8 +110,10 @@
     const problemUrl = getProblemUrl(event);
     if (problemUrl === null) return;
     const userId = getUserId(event);
-    const contestId = getContestId(problemUrl);
-    const problemId = getProblemId(problemUrl);
+    if (!userId) return;
+    const task = getTask(problemUrl);
+    if (!task) return;
+    const [, contestId, problemId] = task;
 
     const url =
       'https://atcoder.jp/contests/' +
@@ -110,15 +125,12 @@
       '&orderBy=created';
 
     $.ajax({ type: 'GET', url, dataType: 'html' }).then(
-      function (data_) {
-        let data = data_;
-        const prev = data;
-        data = data.replace(/[\d\D]*?href="(.*?)">(詳細|Detail)<[\d\D]*/, '$1');
-        if (data === prev) {
-          window.alert('[atcoder-standings-to-submissions.user.js]\nデータがありません。');
+      function (data) {
+        const href = findSubmissionUrl(data, contestId);
+        if (!href) {
+          window.alert('[atcoder-standings-to-submissions.user.js]\n提出詳細のリンクが見つかりませんでした。');
           return;
         }
-        const href = 'https://atcoder.jp' + data;
         window.open(href, '_blank');
       },
 
