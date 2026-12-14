@@ -23,27 +23,44 @@ https://atcoder.jp/contests/ddcc2016-qual/submissions/968862
 
   const KEY_PREFIX = 'atcoder-results-summary.user.js-';
 
-  function createSummaryHtml(resultNums) {
-    const results = [];
-    for (const result in resultNums) {
-      if ({}.hasOwnProperty.call(resultNums, result)) {
-        results.push(result);
-      }
+  function submissionId(href) {
+    if (!href) return null;
+    try {
+      const url = new URL(href, location.href);
+      if (url.origin !== location.origin) return null;
+      return url.pathname.match(/\/submissions\/(\d+)\/?$/)?.[1] ?? null;
+    } catch {
+      return null;
     }
-    results.sort(); // ソートしておくとACが先頭に来て都合が良さそうです。
+  }
 
-    let summary = '';
-    results.forEach(function (result) {
-      if (summary !== '') summary += ' &nbsp; ';
-      const label = result === 'AC' ? 'label-success' : 'label-warning';
-      summary += "<span class='label " + label + "'>" + result + '</span>';
-      summary += ' ' + resultNums[result];
-    });
+  function readSummary(id) {
+    try {
+      const counts = JSON.parse(localStorage.getItem(KEY_PREFIX + id));
+      if (!counts || typeof counts !== 'object' || Array.isArray(counts)) return null;
+      if (!Object.values(counts).every((n) => Number.isSafeInteger(n) && n > 0)) return null;
+      return counts;
+    } catch {
+      return null;
+    }
+  }
+
+  function createSummary(resultNums) {
+    const summary = document.createDocumentFragment();
+    // ソートしておくとACが先頭に来ます。
+    for (const result of Object.keys(resultNums).sort()) {
+      if (summary.childNodes.length) summary.append(' \u00a0 ');
+      const label = document.createElement('span');
+      label.className = 'label ' + (result === 'AC' ? 'label-success' : 'label-warning');
+      label.textContent = result;
+      summary.append(label, ' ' + resultNums[result]);
+    }
     return summary;
   }
 
-  if (location.href.match(/\/submissions\/\d+$/)) {
-    const resultNums = {};
+  const id = submissionId(location.href);
+  if (id) {
+    const resultNums = Object.create(null);
 
     $('table:last')
       .children('tbody')
@@ -59,7 +76,7 @@ https://atcoder.jp/contests/ddcc2016-qual/submissions/968862
 
     const $elem = $('.col-sm-12').eq(1); // TODO: Webサイトの構成の変更に強そうなセレクタの模索。
     const ps = $elem.children('p');
-    ps.eq(1).before('<p>' + createSummaryHtml(resultNums) + '</p>');
+    ps.eq(1).before($('<p>').append(createSummary(resultNums)));
     if (document.title.indexOf(ps.eq(0).text().trim()) !== -1) {
       // ページタイトルに含まれている情報なので、スペースの節約のために非表示にします。
       ps.eq(0).hide();
@@ -71,24 +88,23 @@ https://atcoder.jp/contests/ddcc2016-qual/submissions/968862
     // ページを開き直すとスクロール位置がずれるので対策。
     window.scrollTo(0, 0);
 
-    const key = KEY_PREFIX + location.href.match(/\/submissions\/(\d+)$/)[1];
-    localStorage[key] = JSON.stringify(resultNums);
+    try {
+      localStorage.setItem(KEY_PREFIX + id, JSON.stringify(resultNums));
+    } catch {
+      // 保存できない場合も、このページの集計は表示する。
+    }
   } else {
     $('table')
       .eq(0)
       .children('tbody')
       .children('tr')
       .each(function (index, elem) {
-        const href = $(elem).children().eq(-1).children().eq(0).attr('href');
-        if (href !== undefined) {
-          const key = KEY_PREFIX + href.match(/(\d+)$/)[1];
-          const storageData = localStorage[key];
-          if (storageData !== undefined) {
-            const resultNums = JSON.parse(storageData);
-            const time = $(elem).children().eq(0).children().eq(0);
-            time.after('<br>' + createSummaryHtml(resultNums));
-          }
-        }
+        const detailId = submissionId($(elem).children().eq(-1).children('a').first().attr('href'));
+        if (!detailId) return;
+        const resultNums = readSummary(detailId);
+        if (!resultNums) return;
+        const time = $(elem).children().eq(0).children().eq(0);
+        time.after('<br>', createSummary(resultNums));
       });
   }
 })(window.jQuery);
