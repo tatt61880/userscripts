@@ -32,7 +32,7 @@ AtCoderの終了後のコンテストの順位表のAC時刻の箇所をダブ�
 
 ## [atcoder-customize-tatt61880.user.js](https://github.com/tatt61880/userscripts/raw/main/atcoder-customize-tatt61880.user.js)
 
-私( [@tatt61880](https://twitter.com/tatt61880) )の好みに合わせて、AtCoderのサイトを細かく調整します。 使用は非推奨です。
+私( [@tatt61880](https://x.com/tatt61880) )の好みに合わせて、AtCoderのサイトを細かく調整します。 使用は非推奨です。
 
 ----
 
