@@ -15,8 +15,12 @@
   "homepage": "https://github.com/tatt61880/userscripts#readme",
   "scripts": {
     "lint": "npm run eslint && npm run prettier",
-    "eslint": "eslint *.user.js --fix",
-    "prettier": "prettier --write \"*.user.js\""
+    "lint:check": "npm run eslint:files && npm run format:check",
+    "eslint": "npm run eslint:files -- --fix",
+    "eslint:files": "eslint \"*.user.js\"",
+    "prettier": "npm run prettier:files -- --write",
+    "format:check": "npm run prettier:files -- --check",
+    "prettier:files": "prettier \"*.user.js\""
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
